@@ -16,12 +16,28 @@ class PopupManager {
   }
 
   bindEvents() {
+    // Test translation events
     this.testBtn.addEventListener('click', this.handleTestTranslation.bind(this));
     this.testInput.addEventListener('keypress', (e) => {
       if (e.key === 'Enter') {
         this.handleTestTranslation();
       }
     });
+
+    // Menu button events
+    const settingsBtn = document.getElementById('settings-btn');
+    const helpBtn = document.getElementById('help-btn');
+    const optionsBtn = document.getElementById('options-btn');
+
+    if (settingsBtn) {
+      settingsBtn.addEventListener('click', this.openSettings.bind(this));
+    }
+    if (helpBtn) {
+      helpBtn.addEventListener('click', this.openHelp.bind(this));
+    }
+    if (optionsBtn) {
+      optionsBtn.addEventListener('click', this.openOptions.bind(this));
+    }
   }
 
   async checkConfiguration() {
@@ -89,6 +105,24 @@ class PopupManager {
       this.testBtn.textContent = 'Translate';
       this.testInput.disabled = false;
     }
+  }
+
+  openSettings() {
+    chrome.runtime.openOptionsPage();
+    window.close();
+  }
+
+  openHelp() {
+    // Open a help URL or documentation
+    chrome.tabs.create({
+      url: chrome.runtime.getURL('help/help.html') || 'https://github.com/rockheung/chrome-ai-translation-extension'
+    });
+    window.close();
+  }
+
+  openOptions() {
+    // This opens the same as openSettings() for now
+    this.openSettings();
   }
 }
 
