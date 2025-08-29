@@ -48,13 +48,15 @@ class TranslationOverlay {
         color: white;
         border: none;
         border-radius: 4px;
-        padding: 6px 12px;
-        font-size: 12px;
+        padding: 8px 16px;
+        font-size: 13px;
         cursor: pointer;
         pointer-events: auto;
         z-index: 10001;
         box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
         font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-weight: 500;
+        transition: all 0.2s ease;
       }
 
       .ai-translation-translate-btn:hover {
@@ -87,7 +89,10 @@ class TranslationOverlay {
   }
 
   bindEvents() {
+    // Multiple event listeners for better cross-site compatibility
     document.addEventListener('mouseup', this.handleMouseUp.bind(this));
+    document.addEventListener('click', this.handleClick.bind(this));
+    document.addEventListener('keyup', this.handleKeyUp.bind(this));
     document.addEventListener('selectionchange', this.handleSelectionChange.bind(this));
 
     // Listen for messages from background script
@@ -116,6 +121,70 @@ class TranslationOverlay {
     }
   }
 
+  handleClick(event) {
+    // Check if click was on our elements
+    if (event.target.closest('.ai-translation-translate-btn') ||
+        event.target.closest('.ai-translation-overlay')) {
+      return;
+    }
+
+    // Check for text selection
+    setTimeout(() => {
+      const selection = window.getSelection();
+      const selectedText = selection.toString().trim();
+
+      if (selectedText.length > 0) {
+        try {
+          const range = selection.getRangeAt(0);
+          this.showTranslateButton(range, selectedText);
+        } catch (error) {
+          this.showTranslateButtonFallback(event, selectedText);
+        }
+      }
+    }, 50);
+  }
+
+  handleKeyUp(event) {
+    // Check for text selection on key events (Ctrl+C, etc.)
+    if (event.ctrlKey || event.metaKey) {
+      setTimeout(() => {
+        const selection = window.getSelection();
+        const selectedText = selection.toString().trim();
+
+        if (selectedText.length > 0) {
+          try {
+            const range = selection.getRangeAt(0);
+            this.showTranslateButton(range, selectedText);
+          } catch (error) {
+            this.showTranslateButtonFallback(event, selectedText);
+          }
+        }
+      }, 100);
+    }
+  }
+
+  showTranslateButtonFallback(event, selectedText) {
+    // Fallback method when range.getBoudingClientRect() fails
+    this.hideElements();
+
+    const button = document.createElement('button');
+    button.className = 'ai-translation-translate-btn';
+    button.textContent = 'Translate';
+    button.onclick = () => this.translateText(selectedText);
+
+    // Position button near mouse cursor or as fallback
+    const x = event.pageX || (event.clientX + window.scrollX) || 50;
+    const y = event.pageY || (event.clientY + window.scrollY) || 50;
+
+    button.style.left = `${Math.min(x, window.innerWidth - 80)}px`;
+    button.style.top = `${Math.min(y - 50, window.innerHeight - 50)}px`;
+
+    document.body.appendChild(button);
+    this.translateButton = button;
+
+    console.log('Using fallback button positioning');
+  }
+
   handleMouseUp(event) {
     // Check if click was on our elements
     if (event.target.closest('.ai-translation-translate-btn') ||
@@ -123,13 +192,22 @@ class TranslationOverlay {
       return;
     }
 
-    const selection = window.getSelection();
-    const selectedText = selection.toString().trim();
+    // Use setTimeout to ensure selection is updated
+    setTimeout(() => {
+      const selection = window.getSelection();
+      const selectedText = selection.toString().trim();
 
-    if (selectedText.length > 0) {
-      const range = selection.getRangeAt(0);
-      this.showTranslateButton(range, selectedText);
-    }
+      if (selectedText.length > 0) {
+        try {
+          const range = selection.getRangeAt(0);
+          this.showTranslateButton(range, selectedText);
+        } catch (error) {
+          console.log('Selection range error:', error);
+          // Fallback: try to show button anyway
+          this.showTranslateButtonFallback(event, selectedText);
+        }
+      }
+    }, 10);
   }
 
   showTranslateButton(range, selectedText) {
