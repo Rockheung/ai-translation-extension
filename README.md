@@ -81,6 +81,61 @@ A Chrome extension that allows you to select text on any webpage and translate i
 
 ---
 
+## Chrome 확장프로그램 설치 가이드 (크롬 설치 방법)
+
+### 1단계: 프로젝트 준비
+```bash
+cd /Users/rock/Rockheung/chrome-translation-extension
+npm install
+npm run build
+```
+
+### 2단계: Chrome에서 확장프로그램 로드
+```
+1. Chrome 브라우저 열기
+2. 주소창에 chrome://extensions/ 입력하고 Enter
+3. 오른쪽 상단의 "개발자 모드" 토글 버튼 켜기
+4. "압축해제된 확장프로그램을 로드합니다" 버튼 클릭
+5. 프로젝트 폴더에서 dist 폴더 선택
+6. 확장프로그램이 로드되면 툴바에 아이콘이 나타남
+```
+
+### 3단계: 설치 확인
+- Chrome 툴바에서 새로운 확장프로그램 아이콘 확인
+- `chrome://extensions/`에서 "AI Translation Extension"이 활성화 상태인지 확인
+- 설정 버튼 클릭해서 옵션 페이지가 정상적으로 열리는지 확인
+
+### 4단계: API 키 설정 (필수)
+```
+1. 확장프로그램 아이콘 클릭
+2. "⚙️ Settings" 버튼 클릭
+3. 원하는 AI 서비스 선택 (OpenAI 또는 xAI)
+4. API 키 입력 (sk-로 시작하는 OpenAI 키 또는 xAI 키)
+5. "Save Settings" 버튼 클릭
+6. "Test Connection"으로 연결 테스트
+```
+
+---
+
+## 사용 방법 (Usage Guide)
+
+### 초기 설정 (필수 완료)
+
+**API 키 얻기:**
+- **OpenAI 사용**: https://platform.openai.com/api-keys 에서 API 키 발급받기
+- **xAI 사용**: https://console.x.ai/ 에서 API 키 발급받기
+
+**설정하기:**
+1. 크롬에서 확장프로그램 아이콘 클릭
+2. **"⚙️ Settings"** 버튼 클릭
+3. 원하는 AI 서비스 선택 (OpenAI 또는 xAI)
+4. API 키 입력
+5. 기본 번역 언어 설정 (예: 한국어)
+6. **"Save Settings"** 버튼 클릭
+7. **"Test Connection"** 버튼으로 연결 테스트
+
+---
+
 ### 2. 번역 사용 방법
 
 #### 방법 1: 웹페이지에서 텍스트 선택
