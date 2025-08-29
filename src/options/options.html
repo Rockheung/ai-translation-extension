@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Translation Extension - Settings</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 8px;
+            font-size: 24px;
+        }
+
+        .subtitle {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #333;
+        }
+
+        select, input[type="text"], input[type="password"] {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e1e5e9;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: border-color 0.2s;
+            box-sizing: border-box;
+        }
+
+        select:focus, input:focus {
+            outline: none;
+            border-color: #1a73e8;
+        }
+
+        .input-group {
+            position: relative;
+        }
+
+        .toggle-visibility {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: #666;
+            font-size: 14px;
+        }
+
+        .toggle-visibility:hover {
+            color: #333;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            display: inline-block;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background: #1a73e8;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #1557b0;
+        }
+
+        .btn-secondary {
+            background: #f1f3f4;
+            color: #333;
+            margin-left: 12px;
+        }
+
+        .btn-secondary:hover {
+            background: #e8eaed;
+        }
+
+        .message {
+            padding: 12px;
+            border-radius: 8px;
+            margin-top: 20px;
+            font-weight: 500;
+        }
+
+        .message.success {
+            background: #e6f4ea;
+            color: #137333;
+            border: 1px solid #81c995;
+        }
+
+        .message.error {
+            background: #fce8e6;
+            color: #c5221f;
+            border: 1px solid #ea9999;
+        }
+
+        .help-text {
+            font-size: 12px;
+            color: #666;
+            margin-top: 4px;
+        }
+
+        .link {
+            color: #1a73e8;
+            text-decoration: none;
+        }
+
+        .link:hover {
+            text-decoration: underline;
+        }
+
+        .divider {
+            margin: 20px 0;
+            border-top: 1px solid #e8eaed;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>AI Translation Extension</h1>
+        <p class="subtitle">Configure your translation settings</p>
+
+        <form id="settings-form">
+            <div class="form-group">
+                <label for="provider">AI Provider</label>
+                <select id="provider">
+                    <option value="openai">OpenAI (GPT-3.5)</option>
+                    <option value="xai">xAI (Grok)</option>
+                </select>
+                <div class="help-text">Choose your preferred AI service for translations</div>
+            </div>
+
+            <div class="form-group">
+                <label for="api-key">API Key</label>
+                <div class="input-group">
+                    <input type="password" id="api-key" placeholder="Enter your API key">
+                    <button type="button" class="toggle-visibility" id="toggle-visibility">Show</button>
+                </div>
+                <div class="help-text">
+                    Your API key is stored locally and never sent anywhere except to the selected provider.
+                    <br>
+                    <a href="#" class="link" id="openai-link" target="_blank">Get OpenAI API key</a> |
+                    <a href="#" class="link" id="xai-link" target="_blank">Get xAI API key</a>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="target-language">Default Target Language</label>
+                <select id="target-language">
+                    <option value="english">English</option>
+                    <option value="korean">Korean</option>
+                    <option value="japanese">Japanese</option>
+                    <option value="chinese">Chinese (Simplified)</option>
+                    <option value="spanish">Spanish</option>
+                    <option value="french">French</option>
+                    <option value="german">German</option>
+                    <option value="portuguese">Portuguese</option>
+                </select>
+            </div>
+
+            <div class="divider"></div>
+
+            <button type="submit" class="btn btn-primary">Save Settings</button>
+            <button type="button" class="btn btn-secondary" id="test-connection">Test Connection</button>
+        </form>
+
+        <div id="message-container"></div>
+    </div>
+
+    <script src="options.js"></script>
+</body>
+</html>
