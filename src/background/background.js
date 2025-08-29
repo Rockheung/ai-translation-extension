@@ -108,16 +108,22 @@ chrome.runtime.onInstalled.addListener(() => {
 // Context menu handler (only if permission is available)
 if (chrome.contextMenus && chrome.contextMenus.onClicked) {
   chrome.contextMenus.onClicked.addListener(async (info, tab) => {
+    console.log('🎯 Context menu clicked:', info.menuItemId, 'Selected text:', info.selectionText);
+
     if (info.menuItemId === 'translate-selection' && info.selectionText) {
       try {
+        console.log('📝 Starting context menu translation for:', info.selectionText);
         const translation = await translateText(info.selectionText);
+        console.log('✅ Context menu translation successful:', translation);
 
+        console.log('📨 Sending translation result to content script');
         chrome.tabs.sendMessage(tab.id, {
           type: 'SHOW_TRANSLATION',
           translation: translation,
           originalText: info.selectionText
         });
       } catch (error) {
+        console.error('❌ Context menu translation failed:', error.message);
         chrome.tabs.sendMessage(tab.id, {
           type: 'SHOW_ERROR',
           error: error.message
