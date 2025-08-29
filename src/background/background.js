@@ -105,25 +105,27 @@ chrome.runtime.onInstalled.addListener(() => {
   }
 });
 
-// Context menu handler
-chrome.contextMenus?.onClicked?.addListener(async (info, tab) => {
-  if (info.menuItemId === 'translate-selection' && info.selectionText) {
-    try {
-      const translation = await translateText(info.selectionText);
+// Context menu handler (only if permission is available)
+if (chrome.contextMenus && chrome.contextMenus.onClicked) {
+  chrome.contextMenus.onClicked.addListener(async (info, tab) => {
+    if (info.menuItemId === 'translate-selection' && info.selectionText) {
+      try {
+        const translation = await translateText(info.selectionText);
 
-      chrome.tabs.sendMessage(tab.id, {
-        type: 'SHOW_TRANSLATION',
-        translation: translation,
-        originalText: info.selectionText
-      });
-    } catch (error) {
-      chrome.tabs.sendMessage(tab.id, {
-        type: 'SHOW_ERROR',
-        error: error.message
-      });
+        chrome.tabs.sendMessage(tab.id, {
+          type: 'SHOW_TRANSLATION',
+          translation: translation,
+          originalText: info.selectionText
+        });
+      } catch (error) {
+        chrome.tabs.sendMessage(tab.id, {
+          type: 'SHOW_ERROR',
+          error: error.message
+        });
+      }
     }
-  }
-});
+  });
+}
 
 // Keep service worker alive (important for Manifest V3)
 chrome.runtime.onStartup.addListener(() => {
